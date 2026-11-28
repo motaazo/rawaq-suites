@@ -190,7 +190,7 @@ section.block{padding:5.5rem 0}
 .gallery .g:hover{border-color:var(--hairline-gold)}
 .gallery.duo{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;grid-auto-rows:440px;gap:1.6rem}
 .gallery.duo .g.tall{grid-row:span 1;border-radius:160px 160px 18px 18px}
-@media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}.gallery.duo{grid-auto-rows:300px;gap:1rem}}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}.gallery .g.tall{grid-column:span 2;border-radius:160px 160px 18px 18px}.gallery .g.wide:last-child{grid-column:auto}.gallery.duo{grid-auto-rows:300px;gap:1rem}}
 
 /* ===== اقتباس الضيافة ===== */
 .quote-sec{background:var(--page-2);border-block:1px solid var(--hairline);text-align:center;position:relative}
@@ -296,9 +296,13 @@ footer.foot{border-top:1px solid var(--hairline);margin-top:5rem;background:var(
       <h2>من داخل الأجنحة</h2>
       <p>للاستفسار عن التوفر والأسعار، تواصل معنا مباشرة عبر واتساب.</p>
     </div>
-    <div class="gallery duo reveal">
-      <div class="g tall"><img src="images/rawaq-4.avif" alt="من داخل أجنحة رواق"></div>
-      <div class="g tall"><img src="images/rawaq-5.avif" alt="من داخل أجنحة رواق"></div>
+    <div class="gallery reveal">
+      <div class="g tall"><img src="images/rawaq-15.avif" alt="سرير مزدوج في غرفة النوم" loading="lazy"></div>
+      <div class="g wide"><img src="images/rawaq-14.avif" alt="غرفة النوم في أجنحة رواق" loading="lazy"></div>
+      <div class="g"><img src="images/rawaq-12.avif" alt="جلسة الصالة" loading="lazy"></div>
+      <div class="g"><img src="images/rawaq-13.avif" alt="ركن التلفاز في الصالة" loading="lazy"></div>
+      <div class="g"><img src="images/rawaq-4.avif" alt="لمسات الضيافة في الجناح" loading="lazy"></div>
+      <div class="g wide"><img src="images/rawaq-16.avif" alt="تفاصيل الضيافة" loading="lazy"></div>
     </div>
   </div>
 </section>
