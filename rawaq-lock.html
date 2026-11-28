@@ -19,7 +19,8 @@ document.getElementById("accessForm").addEventListener("submit",async(e)=>{
   const r=await fetch(API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({code:document.getElementById("accessCode").value})});
   const data=await r.json().catch(()=>({}));
   if(r.ok&&data.ok&&data.redirect){location.assign(data.redirect);return}
-  msg.textContent="تعذر التحقق من رمز الوصول.";
- }catch(_){msg.textContent="خدمة التحقق غير مفعلة بعد. يرجى التواصل مع المضيف."}
+  const why={401:"الرمز غير صحيح أو انتهت صلاحيته. تأكد منه أو تواصل مع المضيف.",429:"محاولات كثيرة. حاول مجدداً بعد ١٥ دقيقة أو تواصل مع المضيف.",503:"خدمة التحقق غير مفعلة بعد. يرجى التواصل مع المضيف."};
+  msg.textContent=why[r.status]||"تعذر التحقق من رمز الوصول.";
+ }catch(_){msg.textContent="تعذر الاتصال بالخدمة. تحقق من الإنترنت أو تواصل مع المضيف."}
 });
 </script></body></html>
