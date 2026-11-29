@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><title>دليل الضيف — أجنحة رواق</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Noto+Kufi+Arabic:wght@400;600&family=Poppins:wght@500&display=swap" rel="stylesheet">
-<style>:root{--b:#0d0c0a;--s:#17140f;--g:#c9a45c;--gb:#eccd8c;--w:#faf8f2;--be:#ece3d0}*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--be);font-family:"Noto Kufi Arabic",sans-serif}header{text-align:center;padding:38px 20px;border-bottom:1px solid #c9a45c44}h1{font:700 27px "Aref Ruqaa",serif;color:var(--w)}main{max-width:540px;margin:auto;padding:25px 18px 55px}.card{background:var(--s);border:1px solid #c9a45c44;border-radius:14px;padding:19px;margin:14px 0}.card h2{font:700 18px "Aref Ruqaa",serif;color:var(--gb)}.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #ffffff12}.row:last-child{border:0}.value{color:var(--w);font-family:Poppins,"Noto Kufi Arabic",sans-serif;direction:ltr}.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--gb),var(--g));color:var(--b);font-weight:700;padding:13px;border-radius:10px;margin-top:12px}.state{text-align:center;padding:45px 15px;color:var(--gb)}</style></head>
+<style>:root{--b:#0d0c0a;--s:#17140f;--g:#c9a45c;--gb:#eccd8c;--w:#faf8f2;--be:#ece3d0}*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--be);font-family:"Noto Kufi Arabic",sans-serif}header{text-align:center;padding:38px 20px;border-bottom:1px solid #c9a45c44}h1{font:700 27px "Aref Ruqaa",serif;color:var(--w)}main{max-width:540px;margin:auto;padding:25px 18px 55px}.card{background:var(--s);border:1px solid #c9a45c44;border-radius:14px;padding:19px;margin:14px 0}.card h2{font:700 18px "Aref Ruqaa",serif;color:var(--gb)}.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #ffffff12}.row:last-child{border:0}.value{color:var(--w);font-family:Poppins,"Noto Kufi Arabic",sans-serif;direction:ltr}.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--gb),var(--g));color:var(--b);font-weight:700;padding:13px;border-radius:10px;margin-top:12px}.state{text-align:center;padding:45px 15px;color:var(--gb)}.note{margin:8px 0 12px;line-height:1.8;opacity:.85}</style></head>
 <body><header><div>AJNIHAT RAWAQ</div><h1>دليل الضيف</h1></header><main id="content"><div class="state">جارٍ التحقق من صلاحية الوصول…</div></main>
 <script>
 /* Production contract:
@@ -21,11 +21,16 @@
   if(!r.ok) throw new Error();
   const d=await r.json();
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const row=(label,v,cls)=>v?`<div class="row"><span>${label}</span><span${cls?' class="value"':''}>${esc(v)}</span></div>`:"";
+  const access=row("رمز الباب الرئيسي",d.mainDoorCode,1)+row("الدور",d.floorNumber)+row("رقم الجناح",d.unitNumber)+row("رمز مدخل أجنحة رواق",d.entranceCode,1)+row("باب الجناح",d.unitDoorCode,1);
+  const hasCodes=d.mainDoorCode||d.entranceCode||d.unitDoorCode;
+  const wifi=row("اسم الشبكة",d.wifiName,1)+row("كلمة المرور",d.wifiPass,1);
+  const wa=d.whatsappUrl?`<a class="btn" href="${esc(d.whatsappUrl)}" target="_blank" rel="noopener">تواصل مع المضيف</a>`:"";
   root.innerHTML=`
-   <div class="card"><h2>الموقع</h2><div class="row"><span>المبنى</span><span>${esc(d.buildingName)}</span></div><a class="btn" href="${esc(d.mapUrl)}" target="_blank" rel="noopener">فتح الموقع على الخريطة</a></div>
-   <div class="card"><h2>بيانات الوصول</h2><div class="row"><span>رمز الباب الرئيسي</span><span class="value">${esc(d.mainDoorCode)}</span></div><div class="row"><span>الدور</span><span>${esc(d.floorNumber)}</span></div><div class="row"><span>رقم الشقة</span><span>${esc(d.unitNumber)}</span></div><div class="row"><span>رمز مدخل أجنحة رواق</span><span class="value">${esc(d.entranceCode)}</span></div><div class="row"><span>باب الشقة</span><span class="value">${esc(d.unitDoorCode)}</span></div></div>
-   <div class="card"><h2>الإنترنت (واي فاي)</h2><div class="row"><span>اسم الشبكة</span><span class="value">${esc(d.wifiName)}</span></div><div class="row"><span>كلمة المرور</span><span class="value">${esc(d.wifiPass)}</span></div></div>
-   <div class="card"><h2>تسجيل الخروج</h2><div class="row"><span>وقت الخروج</span><span>${esc(d.checkoutTime)}</span></div><a class="btn" href="${esc(d.whatsappUrl)}" target="_blank" rel="noopener">تواصل مع المضيف</a></div>`;
+   <div class="card"><h2>الموقع</h2>${row("المبنى",d.buildingName)}${d.mapUrl?`<a class="btn" href="${esc(d.mapUrl)}" target="_blank" rel="noopener">فتح الموقع على الخريطة</a>`:""}</div>
+   <div class="card"><h2>بيانات الوصول</h2>${access}${hasCodes?"":`<p class="note">يرسل لك المضيف رموز الدخول عبر واتساب قبل موعد وصولك.</p>${wa}`}</div>
+   ${wifi?`<div class="card"><h2>الإنترنت (واي فاي)</h2>${wifi}</div>`:""}
+   <div class="card"><h2>تسجيل الخروج</h2>${row("وقت الخروج",d.checkoutTime)}${wa}</div>`;
  }catch(_){root.innerHTML='<div class="state">تعذر تحميل دليل الضيف. يرجى التواصل مع المضيف.</div>'}
 })();
 </script></body></html>

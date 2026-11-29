@@ -84,3 +84,18 @@ test('الجلسة المزورة أو المنتهية مرفوضة', async () 
     assert.equal(verifySession(config.secret, token, Date.parse('2026-12-04T00:00:01+03:00')), null);
     assert.ok(verifySession(config.secret, `${payload}.${mac}`, NOW));
 });
+
+test('بدون RAWAQ_GUIDE ← دليل افتراضي بلا رموز أبواب أو واي فاي', async () => {
+    const cfg = loadConfig({ RAWAQ_SESSION_SECRET: ENV.RAWAQ_SESSION_SECRET, RAWAQ_GUEST_CODES: 'ABC123|B|2026-12-03' });
+    assert.ok(cfg.ok);
+    const login = await handleAccess(post('ABC123'), { config: cfg, now: NOW });
+    const d = await handleGuide(new Request('https://x.test/api/guest/guide', { headers: { cookie: cookieOf(login) } }), { config: cfg, now: NOW }).json();
+    assert.equal(d.unitNumber, 'B');
+    assert.ok(d.whatsappUrl && d.mapUrl);
+    for (const k of ['mainDoorCode', 'entranceCode', 'unitDoorCode', 'wifiPass']) assert.equal(d[k], undefined, k);
+});
+
+test('RAWAQ_GUIDE بصيغة خاطئة ← 503 بدل بيانات ناقصة', async () => {
+    const cfg = loadConfig({ ...ENV, RAWAQ_GUIDE: '{bad json' });
+    assert.equal((await handleAccess(post('A7K29Q'), { config: cfg, now: NOW })).status, 503);
+});

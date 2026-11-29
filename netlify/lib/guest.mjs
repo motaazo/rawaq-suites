@@ -3,6 +3,17 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const COOKIE_NAME = 'rawaq_guest';
+
+/** الدليل الافتراضي: معلومات عامة فقط، والمضيف يرسل رموز الدخول عبر واتساب */
+export const DEFAULT_GUIDE = {
+    common: {
+        buildingName: 'أجنحة رواق — حي ثروة، الخبر',
+        mapUrl: 'https://maps.app.goo.gl/SZ681VyfogaXS9JE6',
+        checkoutTime: '12:00 ظهراً',
+        whatsappUrl: 'https://wa.me/966505868505'
+    },
+    units: { A: { unitNumber: 'A' }, B: { unitNumber: 'B' }, C: { unitNumber: 'C' } }
+};
 const MAX_SESSION_SECONDS = 30 * 24 * 3600;
 const TZ_OFFSET = '+03:00'; // توقيت الرياض
 
@@ -29,11 +40,15 @@ export function parseCodes(raw) {
 export function loadConfig(source) {
     const secret = env('RAWAQ_SESSION_SECRET', source);
     const codes = parseCodes(env('RAWAQ_GUEST_CODES', source));
-    let guide = null;
-    try {
-        guide = JSON.parse(env('RAWAQ_GUIDE', source) || 'null');
-    } catch {
-        guide = null;
+    // RAWAQ_GUIDE اختياري: بدونه يُستخدم الدليل الافتراضي (بلا رموز أبواب أو واي فاي)
+    let guide = DEFAULT_GUIDE;
+    const rawGuide = env('RAWAQ_GUIDE', source);
+    if (rawGuide) {
+        try {
+            guide = JSON.parse(rawGuide);
+        } catch {
+            guide = null; // صيغة خاطئة ← الخدمة تُعلن أنها غير مفعلة بدل عرض بيانات ناقصة
+        }
     }
     const ok = Boolean(secret && secret.length >= 32 && codes.length && guide && guide.units);
     return { ok, secret, codes, guide };
