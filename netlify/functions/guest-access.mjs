@@ -1,5 +1,6 @@
 // POST /api/guest/access  { code }
 // يتحقق من رمز الضيف ويُنشئ جلسة HttpOnly موقّعة. لا يُعاد الرمز الصحيح أبداً إلى المتصفح.
+import { airbnbBookings } from '../lib/airbnb.mjs';
 import { loadConfig, matchCode, createSession, sessionCookie, json, checkRate, registerFailure, clearFailures } from '../lib/guest.mjs';
 
 async function getRateStore() {
@@ -11,7 +12,7 @@ async function getRateStore() {
     }
 }
 
-export async function handleAccess(req, { config = loadConfig(), store, ip = 'unknown', now = Date.now() } = {}) {
+export async function handleAccess(req, { config = loadConfig(), store, ip = 'unknown', now = Date.now(), getAirbnb = () => airbnbBookings({ now }) } = {}) {
     if (req.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' }, { Allow: 'POST' });
     if (!config.ok) return json(503, { ok: false, error: 'not_configured' });
 
@@ -26,7 +27,8 @@ export async function handleAccess(req, { config = loadConfig(), store, ip = 'un
         body = {};
     }
 
-    const booking = matchCode(config.codes, body.code, now);
+    let booking = matchCode(config.codes, body.code, now);
+    if (!booking && config.hasIcal) booking = matchCode(await getAirbnb().catch(() => []), body.code, now);
     if (!booking) {
         await registerFailure(store, key, rate.record, now);
         return json(401, { ok: false, error: 'invalid_code' });
