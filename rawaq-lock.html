@@ -13,6 +13,7 @@
  Never return/store the valid PIN in client code.
 */
 const API_ENDPOINT="/api/guest/access";
+const prefill=new URLSearchParams(location.search).get("c");
 document.getElementById("accessForm").addEventListener("submit",async(e)=>{
  e.preventDefault(); const msg=document.getElementById("msg"); msg.textContent="جارٍ التحقق…";
  try{
@@ -23,4 +24,5 @@ document.getElementById("accessForm").addEventListener("submit",async(e)=>{
   msg.textContent=why[r.status]||"تعذر التحقق من رمز الوصول.";
  }catch(_){msg.textContent="تعذر الاتصال بالخدمة. تحقق من الإنترنت أو تواصل مع المضيف."}
 });
+if(prefill){document.getElementById("accessCode").value=prefill.trim();history.replaceState(null,"",location.pathname);document.getElementById("accessForm").requestSubmit();}
 </script></body></html>

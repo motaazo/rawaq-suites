@@ -50,8 +50,10 @@ export function loadConfig(source) {
             guide = null; // صيغة خاطئة ← الخدمة تُعلن أنها غير مفعلة بدل عرض بيانات ناقصة
         }
     }
-    const ok = Boolean(secret && secret.length >= 32 && codes.length && guide && guide.units);
-    return { ok, secret, codes, guide };
+    const hasIcal = ['A', 'B', 'C'].some((u) => /^https:\/\//.test(env(`RAWAQ_ICAL_${u}`, source) || ''));
+    // يكفي وجود رموز يدوية أو تقويم Airbnb واحد على الأقل
+    const ok = Boolean(secret && secret.length >= 32 && (codes.length || hasIcal) && guide && guide.units);
+    return { ok, secret, codes, guide, hasIcal };
 }
 
 function safeEqual(a, b) {
@@ -66,11 +68,12 @@ function safeEqual(a, b) {
 
 /** يعيد الحجز المطابق للرمز إن كان صالحاً وغير منتهٍ */
 export function matchCode(codes, input, now = Date.now()) {
-    const normalized = String(input ?? '').trim();
+    const normalized = String(input ?? '').trim().replace(/\s+/g, '');
     if (!normalized || normalized.length > 64) return null;
     let found = null;
     for (const c of codes) {
-        if (safeEqual(c.code, normalized) && c.expires > now) found = c; // لا نخرج مبكراً
+        const candidate = c.source === 'airbnb' ? normalized.toUpperCase() : normalized; // رموز Airbnb لا تتأثر بحالة الأحرف
+        if (safeEqual(c.code, candidate) && c.expires > now) found = c; // لا نخرج مبكراً
     }
     return found;
 }
