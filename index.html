@@ -212,6 +212,19 @@ section.block{padding:5.5rem 0}
 .amenity b{display:block;font-weight:500;color:var(--cream)}
 .amenity span{font-size:.88rem;color:var(--cream-soft)}
 
+/* ===== الموقع والمعالم ===== */
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-bottom:2.2rem}
+@media (max-width:860px){.places{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.places{gap:.7rem}.place{padding:1rem .6rem}.place .min{font-size:1.6rem}}
+.place{padding:1.3rem 1.1rem;border:1px solid var(--hairline);border-radius:16px;background:var(--panel);text-align:center;transition:border-color .2s, transform .2s}
+.place:hover{border-color:var(--hairline-gold);transform:translateY(-3px)}
+.place .min{display:block;font-family:'Poppins',sans-serif;font-size:2rem;font-weight:500;color:var(--gold-bright);line-height:1.1}
+.place .min small{font-family:inherit;font-size:.8rem;color:var(--gold);margin-inline-start:.25rem}
+.place b{display:block;font-weight:500;color:var(--cream);margin:.5rem 0 .15rem}
+.place span{font-size:.8rem;color:var(--cream-soft)}
+.places-note{text-align:center;font-size:.82rem;color:var(--cream-soft);margin-bottom:1.6rem}
+.loc-cta{text-align:center}
+
 /* ===== الحجز ===== */
 .cta{
   background:linear-gradient(180deg,var(--band),#143A2E);
@@ -251,6 +264,7 @@ footer.foot{border-top:1px solid var(--hairline);margin-top:5rem;background:var(
     <nav class="links" aria-label="التنقل الرئيسي">
       <a href="#suites">الصور</a>
       <a href="#amenities">الخدمات</a>
+      <a href="#location">الموقع</a>
       <a href="#book">الحجز</a>
     </nav>
     <a class="btn btn-ghost nav-book" href="#book">احجز الآن</a>
@@ -338,6 +352,27 @@ footer.foot{border-top:1px solid var(--hairline);margin-top:5rem;background:var(
   </div>
 </section>
 
+<section class="block" id="location">
+  <div class="wrap">
+    <div class="block-head center reveal">
+      <span class="eyebrow">الموقع</span>
+      <h2>قريب من كل ما يهمك</h2>
+    </div>
+    <div class="places reveal">
+      <div class="place"><span class="min">12<small>دقيقة</small></span><b>كورنيش الخبر</b><span>10 كم</span></div>
+      <div class="place"><span class="min">16<small>دقيقة</small></span><b>ملعب أرامكو</b><span>13 كم</span></div>
+      <div class="place"><span class="min">21<small>دقيقة</small></span><b>الراشد مول</b><span>20 كم</span></div>
+      <div class="place"><span class="min">21<small>دقيقة</small></span><b>كورنيش الدمام</b><span>23 كم</span></div>
+      <div class="place"><span class="min">26<small>دقيقة</small></span><b>الظهران مول</b><span>24 كم</span></div>
+      <div class="place"><span class="min">29<small>دقيقة</small></span><b>إثراء</b><span>30 كم</span></div>
+      <div class="place"><span class="min">30<small>دقيقة</small></span><b>جسر الملك فهد</b><span>31 كم</span></div>
+      <div class="place"><span class="min">43<small>دقيقة</small></span><b>مطار الملك فهد الدولي</b><span>57 كم</span></div>
+    </div>
+    <p class="places-note reveal">الأوقات تقريبية بالسيارة وقد تزيد في أوقات الذروة</p>
+    <div class="loc-cta reveal"><a class="btn btn-ghost" href="https://maps.app.goo.gl/SZ681VyfogaXS9JE6" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+  </div>
+</section>
+
 <section class="block" id="book">
   <div class="wrap">
     <div class="cta lattice reveal">
@@ -366,6 +401,7 @@ footer.foot{border-top:1px solid var(--hairline);margin-top:5rem;background:var(
       <ul>
         <li><a href="#suites">الصور</a></li>
         <li><a href="#amenities">المميزات والخدمات</a></li>
+        <li><a href="#location">الموقع والمعالم القريبة</a></li>
         <li><a href="rawaq-policy.html">الشروط والخصوصية</a></li>
         <li><a href="rawaq-lock.html" rel="nofollow">دخول الضيوف</a></li>
       </ul>
